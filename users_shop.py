@@ -60,7 +60,7 @@ class Order(Base):
 #create tables
 Base.metadata.create_all(engine)
 
-#seed users (idempotent)
+#users
 user1 = session.query(User).filter_by(email="kristia@example.com").first()
 if user1 is None:
     user1 = User(name="Kristina", email="kristia@example.com")
