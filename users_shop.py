@@ -71,7 +71,7 @@ if user2 is None:
     user2 = User(name="Jade", email="jade@gmail.com")
     session.add(user2)
 
-#seed products (idempotent)
+# products
 product1 = session.query(Product).filter_by(name="Shirt").first()
 if product1 is None:
     product1 = Product(name="Shirt", price=15)
@@ -89,7 +89,8 @@ if product3 is None:
 
 session.commit()
 
-#seed orders only once
+# orders
+
 if session.query(Order).count() == 0:
     order1 = Order(user_id=user1.id, product_id=product1.id, quantity=2)
     order2 = Order(user_id=user1.id, product_id=product2.id, quantity=1)
@@ -99,10 +100,11 @@ if session.query(Order).count() == 0:
     session.commit()
 
 #Queries
-print("\n--- all User ---")
-users = session.query(User).all()
-for user in users:
-    print(user)
+
+#print("\n--- all User ---")
+#user = session.query(User).all()
+#for user in users:
+#    print(user)
     
 print("\n--- All Product ---")
 products = session.query(Product).all()
@@ -115,12 +117,14 @@ for product in products:
 #    print(f"User: {order.user.name}, products: {order.product.name}, quantity: {order.quantity}")
     
 #update product price
+
 product_to_update = session.query(Product).filter_by(name="Shoes").first()
 product_to_update.price = 100
 session.commit()
 print("\nUpdate Shoe price to $100")
 
 #delete a user by ID
+
 user_to_delete = session.query(User).filter_by(id=2).first()
 session.delete(user_to_delete)
 session.commit()
@@ -143,4 +147,3 @@ order_counts = session.query(User.name, func.count(Order.id))\
     .all()
 for name, count in order_counts:
     print(f"{name}: {count}: orders")
-    
